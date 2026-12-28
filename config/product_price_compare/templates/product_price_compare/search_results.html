@@ -1,0 +1,74 @@
+{% extends 'product_price_compare/base.html' %}
+
+{% block title %}Search results | Price Scout{% endblock %}
+
+{% block content %}
+    <section class="intro">
+        <p class="eyebrow">Compare Amazon and Flipkart</p>
+        <h1>Search product prices</h1>
+        {% include 'product_price_compare/includes/search_form.html' %}
+    </section>
+
+    {% if browser_error %}
+        <p class="error-message" role="alert">{{ browser_error }}</p>
+    {% endif %}
+
+    {% if searched %}
+        <h2 class="section-title">Results for "{{ query }}"</h2>
+        {% if lowest_product %}
+            <section class="lowest-result" aria-label="Lowest-priced product">
+                <p class="eyebrow">Lowest-priced result</p>
+                <h2>{{ lowest_product.title }}</h2>
+                <p><strong>Platform:</strong> {{ lowest_product.platform }}</p>
+                <p class="price">{{ lowest_product.price }}</p>
+                {% if lowest_product.url %}
+                    <p class="product-url">
+                        <a href="{{ lowest_product.url }}" target="_blank" rel="noopener noreferrer">Open product listing</a>
+                    </p>
+                {% else %}
+                    <p><strong>Product URL:</strong> N/A</p>
+                {% endif %}
+            </section>
+        {% elif not browser_error %}
+            <p class="empty-state">No product prices could be compared.</p>
+        {% endif %}
+
+        {% for platform in platforms %}
+            <section class="platform-results" aria-label="{{ platform.name }} product results">
+                <h2>{{ platform.name }} Results</h2>
+                {% if platform.error %}
+                    <p class="error-message" role="status">{{ platform.error }}</p>
+                {% endif %}
+                {% if platform.products %}
+                    <div class="table-scroll" role="region" aria-label="{{ platform.name }} products" tabindex="0">
+                        <table class="comparison-table">
+                            <caption class="visually-hidden">{{ platform.name }} search results</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Product Name</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Rating</th>
+                                    <th scope="col">Availability</th>
+                                    <th scope="col">Product URL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for product in platform.products %}
+                                    <tr{% if product == lowest_product %} class="lowest-row"{% endif %}>
+                                        <td>{{ product.title }}</td>
+                                        <td class="price-cell">{{ product.price }}</td>
+                                        <td>{{ product.rating }}</td>
+                                        <td>{{ product.availability }}</td>
+                                        <td class="product-url">{% if product.url %}<a href="{{ product.url }}" target="_blank" rel="noopener noreferrer">Open listing</a>{% else %}N/A{% endif %}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% elif not platform.error and not browser_error %}
+                    <p class="empty-state">No matching products were found.</p>
+                {% endif %}
+            </section>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

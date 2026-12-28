@@ -1,0 +1,12 @@
+{% extends 'product_price_compare/base.html' %}
+
+{% block title %}Compare product prices | Price Scout{% endblock %}
+
+{% block content %}
+    <section class="intro">
+        <p class="eyebrow">Compare Amazon and Flipkart</p>
+        <h1>Find the best price</h1>
+        <p>Search for a product and compare matching listings from both stores.</p>
+        {% include 'product_price_compare/includes/search_form.html' %}
+    </section>
+{% endblock %}

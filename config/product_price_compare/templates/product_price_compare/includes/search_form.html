@@ -1,0 +1,8 @@
+<form class="search-form" method="get" action="{% url 'product_price_compare:search' %}">
+    <label class="visually-hidden" for="product-search">Product name</label>
+    <input id="product-search" type="search" name="q" value="{{ form.q.value|default_if_none:'' }}" maxlength="150" placeholder="Search for a product" required>
+    <button type="submit">Search</button>
+</form>
+{% for error in form.q.errors %}
+    <p class="error-message">{{ error }}</p>
+{% endfor %}
